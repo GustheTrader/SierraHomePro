@@ -1,5 +1,6 @@
 
 import React from 'react';
+import './index.css';
 
 // When built with a base path (vite build --base /homeservice/), send the app's /api/* calls under it too.
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
