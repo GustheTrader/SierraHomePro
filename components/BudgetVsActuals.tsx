@@ -223,7 +223,7 @@ export const BudgetVsActuals: React.FC<BudgetVsActualsProps> = ({ projects }) =>
                   </div>
                   <div className="flex items-center gap-4 text-xs text-zinc-400">
                     <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#2B5B84]" /> Estimate</span>
-                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#B96626]" /> Actual</span>
+                    <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#5E8BA6]" /> Actual</span>
                   </div>
                 </div>
 
@@ -239,7 +239,7 @@ export const BudgetVsActuals: React.FC<BudgetVsActualsProps> = ({ projects }) =>
                         itemStyle={{ fontSize: '12px', color: 'var(--chart-tooltip-text)' }}
                         formatter={(value: any) => [formatCurrency(Number(value)), '']}
                       />
-                      <Bar dataKey="Estimate Materials" stackId="est" fill="#132C47" barSize={22} />
+                      <Bar dataKey="Estimate Materials" stackId="est" fill="#102333" barSize={22} />
                       <Bar dataKey="Estimate Labor" stackId="est" fill="#3B77AD" radius={[4, 4, 0, 0]} barSize={22} />
                       <Bar dataKey="Actual Materials" stackId="act" fill="#9A4D16" barSize={22} />
                       <Bar dataKey="Actual Labor" stackId="act" fill="#D97B34" radius={[4, 4, 0, 0]} barSize={22} />
@@ -283,7 +283,7 @@ export const BudgetVsActuals: React.FC<BudgetVsActualsProps> = ({ projects }) =>
                         formatter={(value: any, name: string) => value === null ? ['Pending', name] : [formatCurrency(Number(value)), name]}
                       />
                       <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                      <Bar dataKey="Est. Materials" stackId="budget" fill="#132C47" />
+                      <Bar dataKey="Est. Materials" stackId="budget" fill="#102333" />
                       <Bar dataKey="Est. Labor" stackId="budget" fill="#3B77AD" />
                       <Bar dataKey="Actual Materials" stackId="actual" fill="#9A4D16" />
                       <Bar dataKey="Actual Labor" stackId="actual" fill="#D97B34" />

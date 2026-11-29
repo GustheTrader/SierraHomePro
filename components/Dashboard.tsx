@@ -66,8 +66,8 @@ const Dashboard: React.FC<DashboardProps> = ({
   const [ganttCrews, setGanttCrews] = useState([
     { id: 'c1', name: 'Van 1 · Senior Safety', start: 8, end: 14, range: [8, 14], headCount: 2, progress: 55, task: 'ADA Grab Bars & Non-Slip Threshold Ramp', status: 'Optimal', location: 'Damonte Ranch, Reno', color: '#2B5B84' },
     { id: 'c2', name: 'Van 2 · Paint & Trim', start: 10, end: 16, range: [10, 16], headCount: 3, progress: 78, task: 'Exterior Cedar Fascia & Deck Stain', status: 'Over-booked', location: 'Incline Village, Tahoe', color: '#c2410c' },
-    { id: 'c3', name: 'Van 3 · Smart Home', start: 8, end: 12, range: [8, 12], headCount: 1, progress: 100, task: 'Nest Thermostat, Doorbell & Smart Locks', status: 'Completed', location: 'Wingfield Springs, Sparks', color: '#132C47' },
-    { id: 'c4', name: 'Van 4 · Maintenance', start: 11, end: 16, range: [11, 16], headCount: 1, progress: 35, task: 'Winterization, Gutters & HVAC Filters', status: 'Light Load', location: 'Carson City, NV', color: '#B96626' },
+    { id: 'c3', name: 'Van 3 · Smart Home', start: 8, end: 12, range: [8, 12], headCount: 1, progress: 100, task: 'Nest Thermostat, Doorbell & Smart Locks', status: 'Completed', location: 'Wingfield Springs, Sparks', color: '#102333' },
+    { id: 'c4', name: 'Van 4 · Maintenance', start: 11, end: 16, range: [11, 16], headCount: 1, progress: 35, task: 'Winterization, Gutters & HVAC Filters', status: 'Light Load', location: 'Carson City, NV', color: '#5E8BA6' },
     { id: 'c5', name: 'Van 5 · Handyman Pro', start: 9, end: 15, range: [9, 15], headCount: 2, progress: 65, task: 'Drywall Patch, Sticking Doors & Trim', status: 'Optimal', location: 'Somersett, Reno', color: '#2B5B84' }
   ]);
 
@@ -82,10 +82,10 @@ const Dashboard: React.FC<DashboardProps> = ({
 
   const getCrewColor = (status: string) => {
     switch (status) {
-      case 'Completed': return '#132C47';
+      case 'Completed': return '#102333';
       case 'Optimal': return '#2B5B84';
       case 'Over-booked': return '#c2410c';
-      case 'Light Load': return '#B96626';
+      case 'Light Load': return '#5E8BA6';
       default: return '#607286';
     }
   };
@@ -257,7 +257,7 @@ const Dashboard: React.FC<DashboardProps> = ({
     { name: 'Van & Supplies', value: Math.round(projects.reduce((acc, p) => acc + p.spent * 0.08, 0)) },
   ], [projects]);
 
-  const COLORS = ['#1E4976', '#B96626', '#4A7CA8', '#8F5B32'];
+  const COLORS = ['#102333', '#5E8BA6', '#A8BFCD', '#647078'];
   const totalSpent = projects.reduce((a, b) => a + b.spent, 0);
 
   return (
@@ -340,7 +340,7 @@ const Dashboard: React.FC<DashboardProps> = ({
                 <span>Written Estimate</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#B96626]" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#5E8BA6]" />
                 <span>Actual Spend</span>
               </div>
             </div>
@@ -618,7 +618,7 @@ const Dashboard: React.FC<DashboardProps> = ({
                 <div className="flex flex-wrap gap-4 justify-center text-[11px] text-zinc-400 mt-2">
                   <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#2B5B84]" /> Optimal</span>
                   <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#c2410c]" /> Over-booked</span>
-                  <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#B96626]" /> Light Load</span>
+                  <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#5E8BA6]" /> Light Load</span>
                 </div>
               </div>
 
@@ -693,8 +693,8 @@ const Dashboard: React.FC<DashboardProps> = ({
                 <AreaChart data={chartData} margin={{ top: 10, right: 20, left: 0, bottom: 16 }}>
                   <defs>
                     <linearGradient id="colorCompletion" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#B96626" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#B96626" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#5E8BA6" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#5E8BA6" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" vertical={false} />

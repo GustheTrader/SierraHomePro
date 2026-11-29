@@ -44,15 +44,15 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
     const margin = 48;
     let y = 52;
 
-    // Sierra Deep Navy + Copper split brand accent bar
-    doc.setFillColor(19, 44, 71);
+    // Sierra navy + lake blue split brand accent bar
+    doc.setFillColor(16, 35, 51);
     doc.rect(0, 0, pageW * 0.72, 10, 'F');
-    doc.setFillColor(185, 102, 38);
+    doc.setFillColor(94, 139, 166);
     doc.rect(pageW * 0.72, 0, pageW * 0.28, 10, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(20);
-    doc.setTextColor(19, 44, 71);
+    doc.setTextColor(16, 35, 51);
     doc.text('SIERRA HOME PROS', margin, y);
 
     doc.setFont('helvetica', 'normal');
@@ -73,7 +73,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
-    doc.setTextColor(185, 102, 38);
+    doc.setTextColor(94, 139, 166);
     doc.text(docLabel, pageW - margin, y, { align: 'right' });
 
     doc.setFont('helvetica', 'normal');
@@ -89,7 +89,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
     // Job & Homeowner Block
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
-    doc.setTextColor(19, 44, 71);
+    doc.setTextColor(16, 35, 51);
     doc.text(selectedProject.name, margin, y);
     y += 18;
 
@@ -125,7 +125,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(185, 102, 38);
+      doc.setTextColor(94, 139, 166);
       doc.text('TRANSPARENT WRITTEN ESTIMATE BREAKDOWN', margin + 16, y + 22);
 
       doc.setFont('helvetica', 'normal');
@@ -136,7 +136,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(15);
-      doc.setTextColor(19, 44, 71);
+      doc.setTextColor(16, 35, 51);
       doc.text(`Total: ${formatUSD(selectedProject.budget)}`, pageW - margin - 16, y + 48, { align: 'right' });
 
       y += 100;
@@ -146,7 +146,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
     if (includeSections.scopeNotes) {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(19, 44, 71);
+      doc.setTextColor(16, 35, 51);
       doc.text('Scope & Homeowner Notes', margin, y);
       y += 16;
 
@@ -162,7 +162,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
     if (includeSections.cleanHomeGuarantee) {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(19, 44, 71);
+      doc.setTextColor(16, 35, 51);
       doc.text('Sierra Home Pros Clean-Home & Craftsmanship Promise', margin, y);
       y += 16;
 
@@ -186,7 +186,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
     if (includeSections.maintenanceTips) {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(11);
-      doc.setTextColor(19, 44, 71);
+      doc.setTextColor(16, 35, 51);
       doc.text('Northern Nevada Seasonal Care Reminder', margin, y);
       y += 16;
 
@@ -331,10 +331,10 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
         {/* Right: Live Branded Paper Sheet Preview (always crisp paper white in both themes) */}
         {selectedProject && (
-          <div className="lg:col-span-7 bg-white text-[#132C47] rounded-xl overflow-hidden shadow-xl border border-zinc-800">
+          <div className="lg:col-span-7 bg-white text-[#102333] rounded-xl overflow-hidden shadow-xl border border-zinc-800">
             <div className="flex h-2.5 w-full">
-              <div className="w-[72%] bg-[#132C47]" />
-              <div className="w-[28%] bg-[#B96626]" />
+              <div className="w-[72%] bg-[#102333]" />
+              <div className="w-[28%] bg-[#5E8BA6]" />
             </div>
             <div className="p-8 space-y-6">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E2DCD2] pb-5">
@@ -349,7 +349,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B96626]">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#5E8BA6]">
                     {reportType === 'estimate'
                       ? 'Upfront Written Estimate'
                       : reportType === 'completion'
@@ -366,7 +366,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
                 <p className="text-xs uppercase tracking-wider text-[#607286] font-semibold">
                   {selectedProject.serviceCategory || 'Home Repair Service'} · {selectedProject.locationName}
                 </p>
-                <h3 className="text-lg font-bold text-[#132C47] mt-0.5">{selectedProject.name}</h3>
+                <h3 className="text-lg font-bold text-[#102333] mt-0.5">{selectedProject.name}</h3>
                 <p className="text-sm text-[#43576D] mt-0.5">{selectedProject.client}</p>
                 <p className="text-xs text-[#607286] mt-1 font-mono">
                   Visit Window: {selectedProject.startDate} to {selectedProject.endDate} · Progress:{' '}
@@ -377,25 +377,25 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
               {includeSections.writtenPricing && (
                 <div className="bg-[#F6F4EF] border border-[#E2DCD2] rounded-lg p-4 flex flex-wrap items-center justify-between gap-4">
                   <div className="space-y-1 text-xs text-[#43576D]">
-                    <p className="font-bold text-[#B96626] uppercase tracking-wider text-[11px]">
+                    <p className="font-bold text-[#5E8BA6] uppercase tracking-wider text-[11px]">
                       Written Estimate Summary
                     </p>
                     <p>
                       Materials & Local Supply:{' '}
-                      <span className="font-mono font-semibold text-[#132C47]">
+                      <span className="font-mono font-semibold text-[#102333]">
                         {formatUSD(Math.round(selectedProject.budget * 0.38))}
                       </span>
                     </p>
                     <p>
                       Technician Labor & Setup:{' '}
-                      <span className="font-mono font-semibold text-[#132C47]">
+                      <span className="font-mono font-semibold text-[#102333]">
                         {formatUSD(selectedProject.budget - Math.round(selectedProject.budget * 0.38))}
                       </span>
                     </p>
                   </div>
                   <div className="text-right">
                     <p className="text-[11px] uppercase tracking-wider text-[#607286]">Locked Written Price</p>
-                    <p className="text-2xl font-extrabold font-mono tabular-nums text-[#132C47]">
+                    <p className="text-2xl font-extrabold font-mono tabular-nums text-[#102333]">
                       {formatUSD(selectedProject.budget)}
                     </p>
                   </div>
@@ -404,7 +404,7 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
               {includeSections.scopeNotes && (
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#132C47] mb-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#102333] mb-1.5">
                     Scope & Homeowner Notes
                   </h4>
                   <p className="text-xs text-[#43576D] leading-relaxed">{customNote}</p>
@@ -413,8 +413,8 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
 
               {includeSections.cleanHomeGuarantee && (
                 <div className="bg-[#FDF6EF] border border-[#F0CDAE] rounded-lg p-4 space-y-1.5">
-                  <h4 className="text-xs font-bold text-[#132C47] flex items-center gap-1.5">
-                    <ShieldCheck size={14} className="text-[#B96626]" />
+                  <h4 className="text-xs font-bold text-[#102333] flex items-center gap-1.5">
+                    <ShieldCheck size={14} className="text-[#5E8BA6]" />
                     Clean-Home & Upfront Pricing Guarantee
                   </h4>
                   <ul className="text-xs text-[#43576D] space-y-1 list-disc pl-4">
@@ -428,8 +428,8 @@ const PDFReportGenerator: React.FC<PDFReportGeneratorProps> = ({ projects }) => 
               {includeSections.maintenanceTips && (
                 <div className="border-t border-[#E2DCD2] pt-4 text-[11px] text-[#607286]">
                   Serving Reno–Sparks, Carson City & Lake Tahoe · Schedule seasonal preventive care anytime at{' '}
-                  <span className="font-semibold text-[#132C47]">sierrahomepros.com</span> or{' '}
-                  <span className="font-semibold text-[#132C47]">{COMPANY_INFO.phone}</span>.
+                  <span className="font-semibold text-[#102333]">sierrahomepros.com</span> or{' '}
+                  <span className="font-semibold text-[#102333]">{COMPANY_INFO.phone}</span>.
                 </div>
               )}
             </div>

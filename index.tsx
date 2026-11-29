@@ -1,5 +1,13 @@
 
 import React from 'react';
+
+// When built with a base path (vite build --base /homeservice/), send the app's /api/* calls under it too.
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+if (BASE) {
+  const send = window.fetch.bind(window);
+  window.fetch = (input: RequestInfo | URL, init?: RequestInit) =>
+    send(typeof input === 'string' && input.startsWith('/api/') ? BASE + input : input, init);
+}
 import ReactDOM from 'react-dom/client';
 import App from './App';
 

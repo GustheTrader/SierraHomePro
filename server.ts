@@ -384,8 +384,9 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT) || 3000;
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Sierra Home Pros server listening on http://0.0.0.0:${port}`);
+  const host = process.env.HOST || '0.0.0.0';
+  app.listen(port, host, () => {
+    console.log(`Sierra Home Pros server listening on http://${host}:${port}`);
   });
 }
 
