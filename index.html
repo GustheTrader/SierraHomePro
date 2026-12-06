@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,170 +7,99 @@
   <meta name="description" content="Operations and dispatch hub for Sierra Home Pros serving Reno-Sparks, Carson City, and Lake Tahoe with handyman repairs, smart-home installs, painting, maintenance plans, and senior safety upgrades." />
   <meta property="og:title" content="Sierra Home Pros — Residential Service & Dispatch Hub" />
   <meta property="og:description" content="Manage residential handyman repairs, written estimates, smart-home installations, painting, and senior home-safety upgrades across Reno-Sparks, Carson City, and Lake Tahoe." />
-  <meta name="theme-color" content="#0B0D10" />
+  <meta name="theme-color" content="#F7F5F0" />
   <script>
-    // Apply the saved theme before first paint (dark is the default) to avoid a flash.
+    // Apply the saved theme before first paint (light is the default) to avoid a flash.
     try {
-      var t = localStorage.getItem('sierra_theme_v2');
-      document.documentElement.className = (t === 'light' || t === 'dark') ? t : 'dark';
+      var t = localStorage.getItem('sierra_hp_theme');
+      document.documentElement.className = (t === 'light' || t === 'dark') ? t : 'light';
     } catch (e) {}
-  </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        /* "Field Ledger" system: near-square corners. Full rounding is kept only for dots and avatars. */
-        borderRadius: {
-          none: '0',
-          sm: '1px',
-          DEFAULT: '2px',
-          md: '2px',
-          lg: '2px',
-          xl: '3px',
-          '2xl': '3px',
-          '3xl': '4px',
-          full: '9999px',
-        },
-        extend: {
-          fontFamily: {
-            sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-            mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-            display: ['"Instrument Serif"', 'Georgia', 'serif'],
-          },
-          boxShadow: {
-            /* Hard offset shadows instead of soft, blurry glows */
-            sm: 'none',
-            DEFAULT: 'none',
-            md: '3px 3px 0 0 rgb(var(--c-shadow) / 0.35)',
-            lg: '4px 4px 0 0 rgb(var(--c-shadow) / 0.35)',
-            xl: '6px 6px 0 0 rgb(var(--c-shadow) / 0.4)',
-            '2xl': '8px 8px 0 0 rgb(var(--c-shadow) / 0.45)',
-          },
-          colors: {
-            zinc: {
-              950: 'rgb(var(--c-bg) / <alpha-value>)',
-              900: 'rgb(var(--c-surface) / <alpha-value>)',
-              800: 'rgb(var(--c-border) / <alpha-value>)',
-              700: 'rgb(var(--c-border-strong) / <alpha-value>)',
-              600: 'rgb(var(--c-muted-strong) / <alpha-value>)',
-              500: 'rgb(var(--c-muted) / <alpha-value>)',
-              400: 'rgb(var(--c-text-secondary) / <alpha-value>)',
-              300: 'rgb(var(--c-text-body) / <alpha-value>)',
-              200: 'rgb(var(--c-text-strong) / <alpha-value>)',
-              100: 'rgb(var(--c-text-primary) / <alpha-value>)',
-              50:  'rgb(var(--c-text-peak) / <alpha-value>)',
-            },
-            emerald: {
-              50:  'rgb(var(--c-brand-50) / <alpha-value>)',
-              100: 'rgb(var(--c-brand-100) / <alpha-value>)',
-              200: 'rgb(var(--c-brand-200) / <alpha-value>)',
-              300: 'rgb(var(--c-brand-300) / <alpha-value>)',
-              400: 'rgb(var(--c-brand-400) / <alpha-value>)',
-              500: 'rgb(var(--c-brand-500) / <alpha-value>)',
-              600: 'rgb(var(--c-brand-600) / <alpha-value>)',
-              700: 'rgb(var(--c-brand-700) / <alpha-value>)',
-              800: 'rgb(var(--c-brand-800) / <alpha-value>)',
-              900: 'rgb(var(--c-brand-900) / <alpha-value>)',
-            },
-            sierra: {
-              navy: '#132C47',
-              'navy-hover': '#1C3D61',
-              copper: '#B96626',
-              'copper-hover': '#A0551C',
-              cream: '#FAF8F5',
-            }
-          }
-        }
-      }
-    };
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Geist+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ── Field Ledger · Dark (default): graphite ink, paper-white type, one copper accent ── */
+    /* ── Sierra · Light (default): ivory paper, navy ink, lake-blue accents ── */
     :root,
+    html.light {
+      --c-bg: 247 245 240;            /* #F7F5F0 Ivory */
+      --c-surface: 255 255 255;
+      --c-border: 217 220 217;        /* #D9DCD9 Line */
+      --c-border-strong: 195 201 201;
+      --c-muted-strong: 139 157 164;
+      --c-muted: 100 112 120;         /* #647078 Muted */
+      --c-text-secondary: 77 92 102;
+      --c-text-body: 55 71 82;
+      --c-text-strong: 41 58 69;
+      --c-text-primary: 32 49 59;     /* #20313B Ink */
+      --c-text-peak: 16 35 51;
+      --c-shadow: 16 35 51;
+
+      --c-brand-50: 238 243 246;
+      --c-brand-100: 224 231 235;
+      --c-brand-200: 195 208 216;
+      --c-brand-300: 38 78 102;
+      --c-brand-400: 38 78 102;       /* #264E66 Deep lake */
+      --c-brand-500: 30 62 84;
+      --c-brand-600: 16 35 51;        /* #102333 Sierra navy (buttons, white text) */
+      --c-brand-700: 12 29 46;
+      --c-brand-800: 10 24 37;
+      --c-brand-900: 6 16 25;
+
+      --chart-grid: #e4e5e1;
+      --chart-axis: #647078;
+      --chart-tooltip-bg: #ffffff;
+      --chart-tooltip-border: #102333;
+      --chart-tooltip-text: #20313b;
+      --chart-primary: #102333;
+      --chart-secondary: #5e8ba6;
+      --scroll-track: #efede7;
+      --scroll-thumb: #c3c9c9;
+      --scroll-thumb-hover: #8b9da4;
+
+      --grid-line: 16 35 51;
+      --grid-alpha: 0.035;
+    }
+
+    /* ── Sierra · Dark: deep navy, ivory type, lake blue ── */
     html.dark {
-      --c-bg: 11 13 16;               /* #0B0D10 Graphite canvas */
-      --c-surface: 17 20 24;          /* #111418 Panel */
-      --c-border: 34 39 46;           /* #22272E Hairline rule */
-      --c-border-strong: 52 59 69;    /* #343B45 Input / hover rule */
-      --c-muted-strong: 88 97 109;
-      --c-muted: 132 141 153;         /* #848D99 Labels */
-      --c-text-secondary: 168 175 185;
-      --c-text-body: 206 210 216;
-      --c-text-strong: 230 232 235;
-      --c-text-primary: 243 241 236;  /* #F3F1EC Paper white */
+      --c-bg: 11 26 38;               /* #0B1A26 */
+      --c-surface: 16 35 51;          /* #102333 Sierra navy */
+      --c-border: 35 57 74;
+      --c-border-strong: 50 74 92;
+      --c-muted-strong: 100 124 141;
+      --c-muted: 139 157 164;
+      --c-text-secondary: 169 186 195;
+      --c-text-body: 199 210 217;
+      --c-text-strong: 224 231 235;
+      --c-text-primary: 247 245 240;  /* #F7F5F0 Ivory */
       --c-text-peak: 255 255 255;
       --c-shadow: 0 0 0;
 
-      /* Copper accent: brighter and sharper on graphite */
-      --c-brand-50: 38 22 12;
-      --c-brand-100: 60 32 14;
-      --c-brand-200: 104 54 20;
-      --c-brand-300: 255 172 112;     /* Copper text on tinted fills */
-      --c-brand-400: 240 130 56;      /* #F08238 Signal copper */
-      --c-brand-500: 226 114 40;
-      --c-brand-600: 196 90 24;       /* #C45A18 Buttons (white text) */
-      --c-brand-700: 160 72 20;
-      --c-brand-800: 122 56 17;
-      --c-brand-900: 86 40 13;
+      --c-brand-50: 19 43 61;
+      --c-brand-100: 25 54 75;
+      --c-brand-200: 38 78 102;
+      --c-brand-300: 184 203 214;
+      --c-brand-400: 168 191 205;     /* #A8BFCD Lake blue */
+      --c-brand-500: 140 170 188;
+      --c-brand-600: 63 112 144;      /* buttons, white text */
+      --c-brand-700: 50 92 120;
+      --c-brand-800: 38 78 102;
+      --c-brand-900: 25 54 75;
 
-      --chart-grid: #1c2128;
-      --chart-axis: #848d99;
-      --chart-tooltip-bg: #0b0d10;
-      --chart-tooltip-border: #343b45;
-      --chart-tooltip-text: #f3f1ec;
-      --chart-primary: #8fa3b8;       /* Steel */
-      --chart-secondary: #f08238;     /* Signal copper */
-      --scroll-track: #0b0d10;
-      --scroll-thumb: #2a3039;
-      --scroll-thumb-hover: #3d4550;
+      --chart-grid: #1c3346;
+      --chart-axis: #8b9da4;
+      --chart-tooltip-bg: #0b1a26;
+      --chart-tooltip-border: #324a5c;
+      --chart-tooltip-text: #f7f5f0;
+      --chart-primary: #a8bfcd;
+      --chart-secondary: #5e8ba6;
+      --scroll-track: #0b1a26;
+      --scroll-thumb: #23394a;
+      --scroll-thumb-hover: #324a5c;
 
-      --grid-line: 255 255 255;
-      --grid-alpha: 0.025;
-    }
-
-    /* ── Field Ledger · Light: drafting paper, navy ink, copper ── */
-    html.light {
-      --c-bg: 244 242 237;            /* #F4F2ED Drafting paper */
-      --c-surface: 255 255 255;
-      --c-border: 222 218 210;        /* #DEDAD2 */
-      --c-border-strong: 190 184 174;
-      --c-muted-strong: 128 136 146;
-      --c-muted: 98 108 121;
-      --c-text-secondary: 68 79 93;
-      --c-text-body: 40 50 63;
-      --c-text-strong: 24 33 45;
-      --c-text-primary: 14 22 33;     /* #0E1621 Ink */
-      --c-text-peak: 6 11 18;
-      --c-shadow: 14 22 33;
-
-      --c-brand-50: 252 243 235;
-      --c-brand-100: 247 226 207;
-      --c-brand-200: 236 196 162;
-      --c-brand-300: 150 72 18;
-      --c-brand-400: 180 92 28;       /* #B45C1C */
-      --c-brand-500: 196 102 34;
-      --c-brand-600: 180 88 24;
-      --c-brand-700: 150 72 18;
-      --c-brand-800: 118 56 15;
-      --c-brand-900: 88 42 12;
-
-      --chart-grid: #e4e0d8;
-      --chart-axis: #626c79;
-      --chart-tooltip-bg: #ffffff;
-      --chart-tooltip-border: #0e1621;
-      --chart-tooltip-text: #0e1621;
-      --chart-primary: #0e1621;
-      --chart-secondary: #b45c1c;
-      --scroll-track: #ebe8e1;
-      --scroll-thumb: #c4beb3;
-      --scroll-thumb-hover: #a39c90;
-
-      --grid-line: 14 22 33;
-      --grid-alpha: 0.04;
+      --grid-line: 247 245 240;
+      --grid-alpha: 0.03;
     }
 
     /* High-contrast semantic status overrides for Light Mode readability */
@@ -182,7 +111,7 @@
     html.light .text-red-400 { color: #b91c1c !important; }
 
     body {
-      font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
       background-color: rgb(var(--c-bg));
       color: rgb(var(--c-text-primary));
       -webkit-font-smoothing: antialiased;
@@ -194,7 +123,7 @@
     /* Page titles: editorial serif against a technical UI */
     h1,
     h2.text-2xl, h2.text-3xl, h2.text-4xl {
-      font-family: 'Instrument Serif', Georgia, serif !important;
+      font-family: 'Cormorant Garamond', Georgia, serif !important;
       font-weight: 400 !important;
       font-size: 2.6rem !important;
       line-height: 1 !important;
@@ -255,18 +184,6 @@
     ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 0; }
     ::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
   </style>
-<script type="importmap">
-{
-  "imports": {
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
-    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "recharts": "https://esm.sh/recharts@^3.7.0"
-  }
-}
-</script>
 </head>
 <body>
   <div id="root"></div>

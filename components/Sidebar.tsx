@@ -20,7 +20,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, theme }) => 
             title="Sierra Home Pros — Daily Operations"
           >
             <img
-              src="/assets/aistudio/image_3d60c98b.png"
+              src={`${import.meta.env.BASE_URL}assets/aistudio/image_3d60c98b.png`}
               alt="Sierra Home Pros"
               className="w-full h-11 object-contain object-left"
             />
